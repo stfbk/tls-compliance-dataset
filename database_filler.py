@@ -207,9 +207,9 @@ if __name__ == "__main__":
                         # This is the case for sheets like cipher suite
                         if sheet_columns.get(sheet, {}).get(header[0]):
                             level_column = get_first_col_for_guideline(
-                                guidelines_dataframe, guideline)
+                                guidelines_dataframe, header[0])
                             level = get_cell_for_df(
-                                guidelines_dataframe, row[0], (guideline, level_column))
+                                guidelines_dataframe, row[0], (header[0], level_column))
                             # If the cell is empty and the level isn’t negative (must not, not recommended)
                             # then "must not" is used as the level.
                             if level == "<Not mentioned>":
@@ -219,7 +219,6 @@ if __name__ == "__main__":
                                     content = level
                             else:
                                 content = "must not"
-
                         # this block is to prepare the dictionary
                         if not values_dict.get(table_name):
                             values_dict[table_name] = {row[0]: []}
